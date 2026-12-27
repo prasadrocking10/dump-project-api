@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:file="http://www.mulesoft.org/schema/mule/file"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="db40e878-fe9b-4b69-aff6-20c6993d5a9e" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<file:config name="File_Config" doc:name="File Config" doc:id="f9bb1c9c-18c3-4335-a2dc-287d78650b5a" />
+	<flow name="dump-project-apiFlow" doc:id="3dd37757-1909-4d76-a364-657a3a0a6e7d" >
+		<http:listener doc:name="Listener" doc:id="1e787537-bfb8-4d9b-9cf8-f5b4229d41df" config-ref="HTTP_Listener_config" path="/commit"/>
+		<ee:transform doc:name="Transform Message" doc:id="b30103af-28f6-499c-9fb5-dbc17bec8947" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<file:delete doc:name="Delete" doc:id="17132b7a-0c55-440a-b4fb-2bc71f094c4a" config-ref="File_Config" path="D:\file/sample.json"/>
+		<logger level="INFO" doc:name="Logger" doc:id="0758c20e-348c-40a8-9c4d-e6acda23b828" message="'''''''''end'''''''''"/>
+	</flow>
+</mule>
